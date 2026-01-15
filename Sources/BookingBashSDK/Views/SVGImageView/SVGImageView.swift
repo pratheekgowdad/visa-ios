@@ -2,12 +2,9 @@
 //  SVGImageView.swift
 //  VisaActivity
 //
-//
 
 import SwiftUI
-#if canImport(SVGKit)
-import SVGKit
-#endif
+import SDWebImageSVGCoder // ✅ New Import
 
 struct SVGImageView: View {
     let url: URL
@@ -18,6 +15,7 @@ struct SVGImageView: View {
             if let img = uiImage {
                 Image(uiImage: img)
                     .resizable()
+                    .aspectRatio(contentMode: .fit) // Ensure it doesn't distort
                     .frame(width: 20, height: 14)
                     .clipShape(RoundedRectangle(cornerRadius: 2))
             } else {
@@ -35,13 +33,17 @@ struct SVGImageView: View {
     }
 
     private func loadSVG(from url: URL) {
-        uiImage = nil // Reset previous image
+        uiImage = nil // Reset
         DispatchQueue.global(qos: .background).async {
-            guard let data = try? Data(contentsOf: url),
-                  let svgImage = SVGKImage(data: data) else { return }
-            svgImage.size = CGSize(width: 20, height: 14)
-            DispatchQueue.main.async {
-                uiImage = svgImage.uiImage
+            // ✅ Fetch data manually (same as before)
+            guard let data = try? Data(contentsOf: url) else { return }
+            
+            // ✅ REPLACEMENT: Use SDImageSVGCoder to decode the data
+            // This replaces 'SVGKImage(data: data)'
+            if let generatedImage = SDImageSVGCoder.shared.decodedImage(with: data, options: nil) {
+                DispatchQueue.main.async {
+                    self.uiImage = generatedImage
+                }
             }
         }
     }

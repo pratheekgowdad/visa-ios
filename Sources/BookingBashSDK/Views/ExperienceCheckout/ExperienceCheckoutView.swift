@@ -8,7 +8,7 @@ struct ExperienceCheckoutView: View {
     @ObservedObject private var experienceDetailViewModel: ExperienceDetailViewModel
     @ObservedObject private var availabilityViewModel: ExperienceAvailabilitySelectOptionsViewModel
     
-    let package: Package
+    let package: BookingPackage
     let model: ExperienceDetailModel
     let productCode: String
     let currency: String?
@@ -29,7 +29,7 @@ struct ExperienceCheckoutView: View {
         checkoutViewModel: ExperienceCheckoutViewModel,
         experienceDetailViewModel: ExperienceDetailViewModel,
         availabilityViewModel: ExperienceAvailabilitySelectOptionsViewModel,
-        package: Package,
+        package: BookingPackage,
         model: ExperienceDetailModel,
         productCode: String,
         currency: String,

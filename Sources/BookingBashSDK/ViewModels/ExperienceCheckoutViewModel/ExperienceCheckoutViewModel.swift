@@ -33,14 +33,14 @@ final class ExperienceCheckoutViewModel: ObservableObject {
     @Published var operatingDays: [String] = []
     @Published var allFeatures: [FeatureItem] = []
     let productId: String
-    private var selectedPackage: Package?
+    private var selectedPackage: BookingPackage?
     private var availabilityResponse: AvailabilityApiResponse?
     private var uid: String?
     private var availabilityKey: String?
     init(productId: String) {
         self.productId = productId
     }
-    func setSelectedPackage(_ package: Package) {
+    func setSelectedPackage(_ package: BookingPackage) {
         self.selectedPackage = package
     }
     func setAvailabilityResponse(_ response: AvailabilityApiResponse?) {

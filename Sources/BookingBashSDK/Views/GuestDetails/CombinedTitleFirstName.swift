@@ -1,7 +1,4 @@
 import SwiftUI
-#if canImport(SVGKit)
-import SVGKit
-#endif
 import Foundation
 
 struct CombinedTitleFirstName: View {

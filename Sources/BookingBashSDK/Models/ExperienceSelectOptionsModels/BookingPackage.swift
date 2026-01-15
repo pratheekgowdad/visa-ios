@@ -1,6 +1,6 @@
 import Foundation
 
-struct Package: Identifiable {
+struct BookingPackage: Identifiable {
     let id = UUID()
     let title: String
     let times: [String]

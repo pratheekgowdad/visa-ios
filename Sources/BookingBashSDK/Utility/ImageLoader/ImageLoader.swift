@@ -1,7 +1,6 @@
 import SwiftUI
-#if canImport(SVGKit)
-import SVGKit
-#endif
+import SDWebImageSVGCoder // ✅ New, lightweight import
+// No more SVGKit!
 
 enum ImageLoader {
 
@@ -18,10 +17,12 @@ enum ImageLoader {
             url = Bundle.main.url(forResource: name, withExtension: "svg")
         }
 
-        // Try loading SVG if URL was found
+        // ✅ REPLACEMENT LOGIC
+        // Use SDImageSVGCoder to parse the data instead of SVGKImage
         if let fileUrl = url,
-           let svgImage = SVGKImage(contentsOf: fileUrl)?.uiImage {
-            return Image(uiImage: svgImage)
+           let data = try? Data(contentsOf: fileUrl),
+           let uiImage = SDImageSVGCoder.shared.decodedImage(with: data, options: nil) {
+            return Image(uiImage: uiImage)
         }
 
         // Reset URL for PNG logic

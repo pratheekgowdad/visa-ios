@@ -15,7 +15,7 @@ struct ExperiencePassesListView: View {
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .padding()
             } else {
-                Text("\(viewModel.packages.count) \(Constants.AvailabilityScreenConstants.optionsAvailable)")
+                Text("\($viewModel.packages.count) \(Constants.AvailabilityScreenConstants.optionsAvailable)")
                     .font(.custom(Constants.Font.openSansBold, size: 14))
                     .foregroundStyle(Color(hex: Constants.HexColors.blackStrong))
                 
@@ -57,7 +57,7 @@ struct ExperiencePassesListView: View {
         .animation(.easeInOut, value: viewModel.isLoading)
     }
     
-    private func findAvailabilityKey(for package: Package) -> String {
+    private func findAvailabilityKey(for package: BookingPackage) -> String {
         if let availabilityItem = viewModel.response?.data?.result?.first(where: { $0.subActivityName == package.title }) {
             return availabilityItem.availabilityId
         }

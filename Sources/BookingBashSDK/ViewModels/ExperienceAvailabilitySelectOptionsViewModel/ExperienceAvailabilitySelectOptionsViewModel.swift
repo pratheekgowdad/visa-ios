@@ -95,8 +95,8 @@ class ExperienceAvailabilitySelectOptionsViewModel: ObservableObject {
         refreshAvailabilityAfterParticipantChange()
     }
 
-    @Published var packages: [Package] = []
-    var selectedPackage: Package? {
+    @Published var packages: [BookingPackage] = []
+    var selectedPackage: BookingPackage? {
         return packages.first { $0.isExpanded }
     }
 
@@ -120,7 +120,7 @@ class ExperienceAvailabilitySelectOptionsViewModel: ObservableObject {
         }
     }
 
-    func toggleInfo(for package: Package) {
+    func toggleInfo(for package: BookingPackage) {
         packages = packages.map { item in
             if item.id == package.id {
                 var newItem = item
@@ -132,7 +132,7 @@ class ExperienceAvailabilitySelectOptionsViewModel: ObservableObject {
         }
     }
 
-    func selectTime(_ time: String, for package: Package) {
+    func selectTime(_ time: String, for package: BookingPackage) {
         packages = packages.map { item in
             if item.id == package.id {
                 var newItem = item
@@ -345,7 +345,7 @@ extension ExperienceAvailabilitySelectOptionsViewModel {
             let pricingDescriptions = firstRate?.price.pricePerAge.map { "\($0.count) \($0.bandId) x AED \($0.bandTotal)" } ?? []
             let totalAmount = firstRate?.price.pricePerAge.map { $0.bandTotal }.reduce(0, +) ?? 0
             let subActivityCode = firstRate?.subActivityCode
-            return Package(
+            return BookingPackage(
                 title: item.subActivityName,
                 times: times,
                 infoItems: [],
@@ -362,7 +362,7 @@ extension ExperienceAvailabilitySelectOptionsViewModel {
         }
         updateSelectedPackageData()
     }
-    func toggleExpansion(for package: Package) {
+    func toggleExpansion(for package: BookingPackage) {
         packages = packages.map { item in
             if item.id == package.id {
                 var newItem = item

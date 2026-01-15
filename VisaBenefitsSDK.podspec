@@ -21,18 +21,17 @@ Pod::Spec.new do |s|
   # 1. SOURCES
   # -----------------------------------------------------------
   s.source_files = [
-    'Sources/VisaBenefitsSDK/**/*.{h,m}',
+    'Sources/VisaBenefitsSDK/**/*.{h,m,swift}', # Added .swift here to capture the bridge/wrappers
     'Sources/BookingBashSDK/**/*.swift',
-    'Sources/Vendor/**/*.swift' # <--- This is too broad, it grabs everything
+    'Sources/Vendor/**/*.swift'
   ]
 
   s.exclude_files = [
     'Sources/VisaBenefitsSDK/*.podspec',
-    'Sources/VisaBenefitsSDK/*.rb',
     'Sources/VisaBenefitsSDK/LICENSE',
     'Sources/**/Example/**/*',
-    'Sources/**/SUINavigationTest/**/*', # Excludes the test folder we just fixed
-    'Sources/**/Package.swift'           # ✅ ADD THIS: Ignores all SPM manifest files
+    'Sources/**/SUINavigationTest/**/*',
+    'Sources/**/Package.swift'           # ✅ Correct: Ignores SPM files to prevent collisions
   ]
 
   # -----------------------------------------------------------
@@ -41,37 +40,37 @@ Pod::Spec.new do |s|
   s.resources = [
     'Sources/BookingBashSDK/Resources/**/*',
     'Sources/BookingBashSDK/Token.plist',
-    'Sources/VisaBenefitsSDK/Fuse.rb',
-    # IMPORTANT: Include a dummy MerchantConfig if HyperSDK script crashes during linting
-    # 'Sources/BookingBashSDK/Resources/MerchantConfig.txt' 
+    'Sources/VisaBenefitsSDK/Fuse.rb'
   ]
 
   # -----------------------------------------------------------
   # 3. PUBLIC HEADERS
   # -----------------------------------------------------------
-  s.public_header_files = 'Sources/VisaBenefitsSDK/**/*.h'
+  s.public_header_files = 'Sources/VisaBenefitsSDK/**/*.h' 
 
   # -----------------------------------------------------------
   # 4. DEPENDENCIES
   # -----------------------------------------------------------
   s.dependency 'HyperSDK', '~> 2.2.5'
   s.dependency 'SwiftUIIntrospect', '~> 1.3.0'
-  s.vendored_frameworks = 'Frameworks/SVGKit.xcframework'
   s.dependency 'CocoaLumberjack'
+  
+  # ✅ NEW: Replaces SVGKit. Handles SVG rendering/caching.
+  s.dependency 'SDWebImageSVGCoder'
 
   s.frameworks = 'UIKit', 'SwiftUI', 'Foundation'
 
   # -----------------------------------------------------------
-  # 5. BUILD CONFIGURATION (THE FIX)
+  # 5. BUILD CONFIGURATION
   # -----------------------------------------------------------
   s.pod_target_xcconfig = {
     'DEFINES_MODULE' => 'YES',
     'SWIFT_COMPILATION_MODE' => 'wholemodule',
     
-    # FIX: Tells the compiler where to find headers inside the Pod structure
-    # This resolves "Could not build Objective-C module" by ensuring imports work
+    # ✅ Search Paths: Removed 'FRAMEWORK_SEARCH_PATHS' as we deleted the folder.
+    # kept HEADER_SEARCH_PATHS just in case internal imports need it.
     'HEADER_SEARCH_PATHS' => '"${PODS_TARGET_SRCROOT}/Sources/VisaBenefitsSDK"',
-
-    'FRAMEWORK_SEARCH_PATHS' => '"${PODS_TARGET_SRCROOT}/Frameworks"'
+    
+    'OTHER_LDFLAGS' => '-ObjC -all_load'
   }
 end

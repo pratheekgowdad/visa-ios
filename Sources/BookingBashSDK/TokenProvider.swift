@@ -16,7 +16,7 @@ struct TokenProvider {
     static func getAuthHeader() -> String? {
         var url: URL?
 
-        // 1️⃣ Try Bundle.module first (works only when compiled via Swift Package)
+        // 1️⃣ Try Bundle.module first (works only when compiled via Swift BookingPackage)
         #if SWIFT_PACKAGE
         url = Bundle.module.url(forResource: "Token", withExtension: "plist")
         #endif
