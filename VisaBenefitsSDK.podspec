@@ -31,7 +31,17 @@ Pod::Spec.new do |s|
     'Sources/VisaBenefitsSDK/LICENSE',
     'Sources/**/Example/**/*',
     'Sources/**/SUINavigationTest/**/*',
-    'Sources/**/Package.swift'           # ✅ Correct: Ignores SPM files to prevent collisions
+    'Sources/**/Package.swift',
+    '**/node_modules/**/*',  
+    
+    # 2. Block Build Artifacts
+    '**/build/**/*',
+    '**/*.xcodeproj/**/*',
+    '**/*.xcworkspace/**/*',
+    
+    # 3. Block Package Managers
+    '**/Package.swift',
+    '**/*.podspec'
   ]
 
   # -----------------------------------------------------------
