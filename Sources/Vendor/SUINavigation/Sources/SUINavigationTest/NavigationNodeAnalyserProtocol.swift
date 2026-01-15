@@ -6,7 +6,9 @@
 //
 
 import SwiftUI
+#if canImport(SUINavigation)
 import SUINavigation
+#endif
 
 public protocol NavigationNodeAnalyserProtocol {
     func searchNodes<V: View>(for rootView: V, isRecursive: Bool) -> NavigationNode

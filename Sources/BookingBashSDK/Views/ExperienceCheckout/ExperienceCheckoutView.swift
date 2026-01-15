@@ -1,5 +1,7 @@
 import SwiftUI
+#if canImport(SUINavigation)
 import SUINavigation
+#endif
 
 struct ExperienceCheckoutView: View {
     @ObservedObject private var checkoutViewModel: ExperienceCheckoutViewModel

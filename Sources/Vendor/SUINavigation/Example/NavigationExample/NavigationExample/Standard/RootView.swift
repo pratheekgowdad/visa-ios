@@ -6,7 +6,9 @@
 //
 
 import SwiftUI
+#if canImport(SUINavigation)
 import SUINavigation
+#endif
 
 protocol RootViewModelProtocol: ObservableObject {
     var stringForFirst: String? {set get}

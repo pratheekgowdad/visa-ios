@@ -1,5 +1,7 @@
 import SwiftUI
+#if canImport(SUINavigation)
 import SUINavigation
+#endif
 struct ExperienceBookingConfirmationView: View {
     @StateObject private var viewModel: ExperienceBookingConfirmationViewModel
     @State private var shouldExpandDetails = false

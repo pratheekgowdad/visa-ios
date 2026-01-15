@@ -6,7 +6,9 @@
 //
 
 import SwiftUI
+#if canImport(SUINavigation)
 import SUINavigation
+#endif
 
 struct RootView: View {
     // True value trigger navigation transition to FirstView

@@ -92,7 +92,9 @@ Just open `Example/NavigationExample/NavigationExample.xcodeproj` from Xcode and
 ```swift
 
 import SwiftUI
+#if canImport(SUINavigation)
 import SUINavigation
+#endif
 
 struct RootView: View {
     // True value trigger navigation transition to FirstView
@@ -221,7 +223,9 @@ The Next example just shows how to navigate from url:
 ```swift
 
 import SwiftUI
+#if canImport(SUINavigation)
 import SUINavigation
+#endif
 
 struct SomeView: View {
 

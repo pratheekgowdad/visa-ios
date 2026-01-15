@@ -6,7 +6,9 @@
 //
 
 import SwiftUI
+#if canImport(SUINavigation)
 import SUINavigation
+#endif
 
 protocol FirstCoordinatorProtocol: ObservableObject {
     associatedtype FirstViewModelType: FirstViewModelProtocol

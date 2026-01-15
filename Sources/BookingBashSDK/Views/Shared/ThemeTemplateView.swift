@@ -7,7 +7,9 @@
 
 import Foundation
 import SwiftUI
+#if canImport(SUINavigation)
 import SUINavigation
+#endif
 @_spi(Advanced) import SwiftUIIntrospect
 
 struct ThemeTemplateView<Header: View, Content: View>: View {

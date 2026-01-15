@@ -1,6 +1,8 @@
 //
 import SwiftUI
+#if canImport(SUINavigation)
 import SUINavigation
+#endif
 
 struct ProfileView: View {
     @StateObject private var profileViewModel = ProfileViewModel()

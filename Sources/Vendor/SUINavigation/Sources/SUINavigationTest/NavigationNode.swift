@@ -5,7 +5,9 @@
 //  Created by Sergey Balalaev on 26.12.2023.
 //
 
+#if canImport(SUINavigation)
 import SUINavigation
+#endif
 
 extension NavigationNode: Comparable {
     public static func < (lhs: NavigationNode, rhs: NavigationNode) -> Bool {

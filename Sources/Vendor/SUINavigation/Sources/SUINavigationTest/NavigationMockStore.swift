@@ -6,7 +6,9 @@
 //
 
 import SwiftUI
+#if canImport(SUINavigation)
 import SUINavigation
+#endif
 
 public struct NavigationMockStore: NavigationCatchMockProtocol {
 

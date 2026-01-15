@@ -5,7 +5,9 @@
 //  Created by Sergey Balalaev on 20.12.2023.
 //
 
+#if canImport(SUINavigation)
 import SUINavigation
+#endif
 
 class NavigationActionPathTester: NavigationActionPathProtocol {
 

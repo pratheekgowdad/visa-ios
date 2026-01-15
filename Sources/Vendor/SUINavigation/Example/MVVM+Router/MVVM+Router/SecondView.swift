@@ -6,7 +6,9 @@
 //
 
 import SwiftUI
+#if canImport(SUINavigation)
 import SUINavigation
+#endif
 
 enum SecondDestination: NavigationDestination {
     case some(currentValue: Binding<Int>)

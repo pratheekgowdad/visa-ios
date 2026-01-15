@@ -6,7 +6,9 @@
 //
 
 import XCTest
+#if canImport(SUINavigation)
 import SUINavigation
+#endif
 @testable import MVVM_Coordinator
 
 struct FirstInteractorMock: FirstInteractorProtocol {

@@ -1,7 +1,9 @@
 
 import Foundation
 import SwiftUI
+#if canImport(SUINavigation)
 import SUINavigation
+#endif
 
 struct BookingFailedView: View {
     @ObservedObject var experienceBookingConfirmationViewModel: ExperienceBookingConfirmationViewModel

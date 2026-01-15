@@ -6,7 +6,9 @@
 //
 
 import SwiftUI
+#if canImport(SUINavigation)
 import SUINavigation
+#endif
 
 enum TabNavigation: String, NavigationParameterValue {
     init?(_ description: String) {

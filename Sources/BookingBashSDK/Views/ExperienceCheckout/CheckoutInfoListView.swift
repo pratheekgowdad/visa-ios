@@ -7,7 +7,9 @@
 
 import Foundation
 import SwiftUI
+#if canImport(SUINavigation)
 import SUINavigation
+#endif
 
 struct CheckoutInfoListView: View {
     @ObservedObject var viewModel: ExperienceCheckoutViewModel

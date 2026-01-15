@@ -1,7 +1,9 @@
 
 import Foundation
 import SwiftUI
+#if canImport(SUINavigation)
 import SUINavigation
+#endif
 
 struct ExperienceListView: View {
     let experiences: [Experience]

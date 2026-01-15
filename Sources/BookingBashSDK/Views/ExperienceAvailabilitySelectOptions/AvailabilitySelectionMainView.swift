@@ -1,5 +1,7 @@
 import SwiftUI
+#if canImport(SUINavigation)
 import SUINavigation
+#endif
 
 struct AvailabilitySelectionMainView: View {
     @ObservedObject var experienceAvailabilitySViewModel: ExperienceAvailabilitySelectOptionsViewModel

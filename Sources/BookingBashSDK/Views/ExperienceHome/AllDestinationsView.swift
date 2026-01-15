@@ -1,5 +1,7 @@
 import SwiftUI
+#if canImport(SUINavigation)
 import SUINavigation
+#endif
 
 struct AllDestinationsView: View {
     @ObservedObject var viewModel: SearchDestinationViewModel

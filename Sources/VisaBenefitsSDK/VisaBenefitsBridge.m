@@ -7,7 +7,16 @@
 
 #import "VisaBenefitsBridge.h"
 #import <UIKit/UIKit.h>
-@import BookingBashSDK;
+#if __has_include(<VisaBenefitsSDK/VisaBenefitsSDK-Swift.h>)
+    // This path is usually used by CocoaPods or when built as a Framework
+    #import <VisaBenefitsSDK/VisaBenefitsSDK-Swift.h>
+#elif __has_include("VisaBenefitsSDK-Swift.h")
+    // This is the fallback for local header inclusion
+    #import "VisaBenefitsSDK-Swift.h"
+#else
+    // If it's a separate module (SPM), try the modular import
+    @import BookingBashSDK;
+#endif
 
 @interface VisaBenefitsBridge ()
 

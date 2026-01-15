@@ -1,5 +1,7 @@
 import SwiftUI
+#if canImport(SVGKit)
 import SVGKit
+#endif
 
 enum ImageLoader {
 

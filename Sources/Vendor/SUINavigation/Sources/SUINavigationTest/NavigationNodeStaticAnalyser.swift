@@ -6,7 +6,9 @@
 //
 
 import SwiftUI
+#if canImport(SUINavigation)
 import SUINavigation
+#endif
 
 public final class NavigationNodeStaticAnalyser : NavigationNodeAnalyserProtocol {
 

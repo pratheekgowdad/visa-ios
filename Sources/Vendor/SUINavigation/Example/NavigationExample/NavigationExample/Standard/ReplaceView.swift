@@ -6,7 +6,9 @@
 //
 
 import SwiftUI
+#if canImport(SUINavigation)
 import SUINavigation
+#endif
 
 enum ReplaceValue: NavigationParameterValue, Equatable {
 

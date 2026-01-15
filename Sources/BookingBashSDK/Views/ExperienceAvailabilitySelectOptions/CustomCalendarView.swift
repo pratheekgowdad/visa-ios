@@ -1,5 +1,7 @@
 import Foundation
+#if canImport(SUINavigation)
 import SUINavigation
+#endif
 import SwiftUI
 
 struct CustomCalendarView: View {

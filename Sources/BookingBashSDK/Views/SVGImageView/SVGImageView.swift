@@ -5,7 +5,9 @@
 //
 
 import SwiftUI
+#if canImport(SVGKit)
 import SVGKit
+#endif
 
 struct SVGImageView: View {
     let url: URL

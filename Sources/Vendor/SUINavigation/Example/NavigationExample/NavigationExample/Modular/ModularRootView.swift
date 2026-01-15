@@ -6,7 +6,9 @@
 //
 
 import SwiftUI
+#if canImport(SUINavigation)
 import SUINavigation
+#endif
 
 struct ModularRootView<ViewModel: RootViewModelProtocol>: View {
     @StateObject

@@ -8,7 +8,9 @@
 import SwiftUI
 
 import SwiftUI
+#if canImport(SUINavigation)
 import SUINavigation
+#endif
 
 enum PerformLoad: String, Equatable {
     case empty

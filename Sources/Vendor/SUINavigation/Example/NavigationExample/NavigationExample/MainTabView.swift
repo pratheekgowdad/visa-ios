@@ -6,7 +6,9 @@
 //
 
 import SwiftUI
+#if canImport(SUINavigation)
 import SUINavigation
+#endif
 
 enum MainTab: String, Hashable, NavigationParameterValue {
     static var defaultValue: MainTab = .main

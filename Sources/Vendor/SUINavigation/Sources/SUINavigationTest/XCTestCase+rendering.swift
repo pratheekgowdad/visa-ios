@@ -7,7 +7,9 @@
 
 import XCTest
 import SwiftUI
+#if canImport(SUINavigation)
 import SUINavigation
+#endif
 
 extension UIHostingController {
     fileprivate func forceRender() {

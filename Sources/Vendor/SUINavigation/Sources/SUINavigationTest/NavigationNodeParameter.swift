@@ -5,7 +5,9 @@
 //  Created by Sergey Balalaev on 10.01.2024.
 //
 
+#if canImport(SUINavigation)
 import SUINavigation
+#endif
 
 extension NavigationNodeParameter {
     
